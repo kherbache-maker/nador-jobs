@@ -39,6 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Mon CV</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
     <h1>Envoyer mon CV</h1>

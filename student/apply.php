@@ -3,7 +3,7 @@ session_start();
 require '../config/db.php';
 
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'etudiant') {
-    header('Location: login.php');
+   header('Location: ../auth/login.php');
     exit;
 }
 
@@ -25,7 +25,7 @@ try {
     header('Location: offers.php?statut=ok');
 } catch (PDOException $erreur) {
     if ($erreur->getCode() == 23000) {
-        header('Location: ../auth/login.php');
+        header('Location: offers.php?statut=deja');
     } else {
         throw $erreur;
     }

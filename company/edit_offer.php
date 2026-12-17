@@ -51,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Modifier l'offre</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
     <h1>Modifier l'offre</h1>

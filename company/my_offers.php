@@ -22,6 +22,7 @@ $offres = $requete->fetchAll();
 <head>
     <meta charset="UTF-8">
     <title>Mes offres</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
     <h1>Mes offres</h1>
@@ -31,7 +32,7 @@ $offres = $requete->fetchAll();
     <?php endif; ?>
 
     <?php foreach ($offres as $offre): ?>
-        <div>
+               <div class="card">
             <h3><?php echo htmlspecialchars($offre['titre']); ?></h3>
             <p><?php echo htmlspecialchars($offre['ville']); ?>
                - <?php echo htmlspecialchars($offre['duree']); ?></p>

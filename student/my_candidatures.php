@@ -31,6 +31,7 @@ $candidatures = $requete->fetchAll();
 <head>
     <meta charset="UTF-8">
     <title>Mes candidatures</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
     <h1>Mes candidatures</h1>
@@ -40,7 +41,7 @@ $candidatures = $requete->fetchAll();
     <?php endif; ?>
 
     <?php foreach ($candidatures as $candidature): ?>
-        <div>
+              <div class="card">
             <h3><?php echo htmlspecialchars($candidature['titre']); ?></h3>
             <p><?php echo htmlspecialchars($candidature['nom_societe']); ?>
                - <?php echo htmlspecialchars($candidature['ville']); ?>
