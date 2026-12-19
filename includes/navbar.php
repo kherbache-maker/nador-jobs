@@ -4,7 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $role = $_SESSION['role'] ?? '';
-$base = '/Nador_jobs';
+$base = rtrim(dirname(dirname($_SERVER['SCRIPT_NAME'])), '/\\');
 
 if ($role === 'etudiant') {
     $accueil = $base . '/student/dashboard.php';

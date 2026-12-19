@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Connexion</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
+<body><?php include '../includes/navbar.php'; ?>
     <h1>Connexion</h1>
 
     <?php if ($message !== ''): ?><div class="alert"><?php echo htmlspecialchars($message); ?></div><?php endif; ?>
