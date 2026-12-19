@@ -24,7 +24,7 @@ $offres = $requete->fetchAll();
     <title>Mes offres</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
+<body><?php include '../includes/navbar.php'; ?>
     <h1>Mes offres</h1>
 
     <?php if (count($offres) === 0): ?>
@@ -48,5 +48,5 @@ $offres = $requete->fetchAll();
     <?php endforeach; ?>
 
   <a href="dashboard.php">Retour</a>
-</body>
+<script src="../assets/js/app.js"></script></body>
 </html>

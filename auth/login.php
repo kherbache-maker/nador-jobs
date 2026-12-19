@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <h1>Connexion</h1>
 
-    <p><?php echo htmlspecialchars($message); ?></p>
+    <?php if ($message !== ''): ?><div class="alert"><?php echo htmlspecialchars($message); ?></div><?php endif; ?>
 
     <form action="login.php" method="POST">
 
@@ -55,5 +55,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit">Se connecter</button>
 
     </form>
-</body>
+<script src="../assets/js/app.js"></script></body>
 </html>

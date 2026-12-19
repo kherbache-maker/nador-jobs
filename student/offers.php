@@ -28,13 +28,13 @@ $offres = $requete->fetchAll();
     <title>Offres</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
+<body><?php include '../includes/navbar.php'; ?>
     <h1>Offres de stage</h1>
 
         <?php if ($statut === 'ok'): ?>
-        <p>Candidature envoyée avec succès</p>
+        <div class="alert">Candidature envoyée avec succès</div>
     <?php elseif ($statut === 'deja'): ?>
-        <p>Vous avez déjà postulé à cette offre</p>
+        <div class="alert">Vous avez déjà postulé à cette offre</div>
     <?php endif; ?>
 
     <form action="offers.php" method="GET">
@@ -63,5 +63,5 @@ $offres = $requete->fetchAll();
     <?php endforeach; ?>
 
    <a href="dashboard.php">Retour</a>
-</body>
+<script src="../assets/js/app.js"></script></body>
 </html>

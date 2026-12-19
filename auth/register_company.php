@@ -51,10 +51,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Inscription</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
+<body><?php include '../includes/navbar.php'; ?>
     <h1>Créer un compte</h1>
 
-    <p><?php echo htmlspecialchars($message); ?></p>
+    <?php if ($message !== ''): ?><div class="alert"><?php echo htmlspecialchars($message); ?></div><?php endif; ?>
 
            <form action="register_company.php" method="POST">
 
@@ -76,5 +76,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit">S'inscrire</button>
 
     </form>
-</body>
+<script src="../assets/js/app.js"></script></body>
 </html>

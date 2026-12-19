@@ -1,81 +1,44 @@
+:root {
+    --bleu: #2563eb;
+    --bleu-fonce: #1d4ed8;
+    --marine: #0f2a4a;
+    --fond: #f1f5f9;
+    --texte: #1e293b;
+    --gris: #64748b;
+    --bordure: #cbd5e1;
+    --ombre: 0 2px 8px rgba(15, 42, 74, 0.08);
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     font-family: "Segoe UI", Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
-    max-width: 760px;
-    margin: 40px auto;
+    background: var(--fond);
+    color: var(--texte);
+    max-width: 900px;
+    margin: 24px auto 60px;
     padding: 0 16px;
     line-height: 1.5;
 }
 
 h1 {
-    color: #0f2a4a;
-    margin-bottom: 8px;
+    color: var(--marine);
+    margin: 0 0 16px;
 }
 
 h3 {
     margin: 0 0 6px;
-    color: #0f2a4a;
+    color: var(--marine);
 }
 
 p {
     margin: 6px 0;
 }
 
-form {
-    background: #ffffff;
-    padding: 24px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(15, 42, 74, 0.08);
-    max-width: 440px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-label {
-    font-weight: 600;
-    margin-top: 6px;
-}
-
-input,
-textarea {
-    padding: 10px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 16px;
-    font-family: inherit;
-    width: 100%;
-}
-
-input:focus,
-textarea:focus {
-    outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-}
-
-button {
-    background: #2563eb;
-    color: #ffffff;
-    border: none;
-    padding: 11px 18px;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
-    margin-top: 10px;
-}
-
-button:hover {
-    background: #1d4ed8;
-}
-
 a {
-    color: #2563eb;
+    color: var(--bleu);
     text-decoration: none;
 }
 
@@ -92,12 +55,135 @@ body > a {
     margin: 12px 16px 0 0;
 }
 
+.navbar {
+    background: var(--marine);
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.navbar a {
+    color: #cbd5e1;
+    margin-left: 18px;
+    padding-bottom: 2px;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.navbar a.active {
+    border-bottom: 2px solid #60a5fa;
+}
+
+.navbar .brand {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 19px;
+    margin-left: 0;
+    border-bottom: none;
+}
+
+form {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: var(--ombre);
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+input,
+textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: inherit;
+    width: 100%;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--bleu);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+button {
+    background: var(--bleu);
+    color: #ffffff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.15s;
+}
+
+button:hover {
+    background: var(--bleu-fonce);
+}
+
+button[value="accepte"] {
+    background: #16a34a;
+}
+
+button[value="accepte"]:hover {
+    background: #15803d;
+}
+
+button[value="refuse"],
+form[action="delete_offer.php"] button {
+    background: #dc2626;
+}
+
+button[value="refuse"]:hover,
+form[action="delete_offer.php"] button:hover {
+    background: #b91c1c;
+}
+
+.btn-link {
+    background: none;
+    color: var(--bleu);
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+    align-self: flex-start;
+}
+
+.btn-link:hover {
+    background: none;
+    text-decoration: underline;
+}
+
 .card {
     background: #ffffff;
     padding: 18px 20px;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(15, 42, 74, 0.08);
+    box-shadow: var(--ombre);
     margin-bottom: 16px;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 42, 74, 0.12);
 }
 
 .card form {
@@ -105,9 +191,70 @@ body > a {
     box-shadow: none;
     padding: 0;
     max-width: none;
-    display: block;
+    display: inline-block;
 }
 
 .card button {
     margin: 8px 8px 0 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge-en_attente {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-accepte {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-refuse {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+    max-width: 440px;
+}
+
+.alert-success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.alert-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+@media (max-width: 600px) {
+    body {
+        margin-top: 12px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar a {
+        margin: 0 14px 0 0;
+    }
+
+    form {
+        max-width: none;
+    }
 }

@@ -24,6 +24,7 @@ $requete = $pdo->prepare(
 );
 $requete->execute([$id_entreprise]);
 $candidatures = $requete->fetchAll();
+$etiquettes = ['en_attente' => 'En attente', 'accepte' => 'Acceptée', 'refuse' => 'Refusée'];
 ?>
 
 
@@ -34,7 +35,7 @@ $candidatures = $requete->fetchAll();
     <title>Candidatures</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
+<body><?php include '../includes/navbar.php'; ?>
     <h1>Candidatures reçues</h1>
 
     <?php if (count($candidatures) === 0): ?>
@@ -54,7 +55,7 @@ $candidatures = $requete->fetchAll();
                 <p>Pas de CV envoyé</p>
             <?php endif; ?>
 
-            <p>Statut : <?php echo htmlspecialchars($candidature['statut']); ?></p>
+            <p>Statut : <span class="badge badge-<?php echo $candidature['statut']; ?>"><?php echo $etiquettes[$candidature['statut']]; ?></span></p>
 
             <?php if ($candidature['statut'] === 'en_attente'): ?>
                 <form action="update_status.php" method="POST">
@@ -68,5 +69,5 @@ $candidatures = $requete->fetchAll();
     <?php endforeach; ?>
 
   <a href="dashboard.php">Retour</a>
-</body>
+<script src="../assets/js/app.js"></script></body>
 </html>

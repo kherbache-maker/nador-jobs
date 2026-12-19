@@ -3,7 +3,7 @@ session_start();
 require '../config/db.php';
 
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'etudiant') {
-      header('Location: ../auth/login.php');
+    header('Location: ../auth/login.php');
     exit;
 }
 
@@ -24,16 +24,19 @@ $requete = $pdo->prepare(
 );
 $requete->execute([$id_etudiant]);
 $candidatures = $requete->fetchAll();
+
+$etiquettes = ['en_attente' => 'En attente', 'accepte' => 'Acceptée', 'refuse' => 'Refusée'];
 ?>
 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mes candidatures</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
+<body><?php include '../includes/navbar.php'; ?>
     <h1>Mes candidatures</h1>
 
     <?php if (count($candidatures) === 0): ?>
@@ -41,24 +44,16 @@ $candidatures = $requete->fetchAll();
     <?php endif; ?>
 
     <?php foreach ($candidatures as $candidature): ?>
-              <div class="card">
+        <div class="card">
             <h3><?php echo htmlspecialchars($candidature['titre']); ?></h3>
             <p><?php echo htmlspecialchars($candidature['nom_societe']); ?>
                - <?php echo htmlspecialchars($candidature['ville']); ?>
                - <?php echo htmlspecialchars($candidature['duree']); ?></p>
             <p>Envoyée le : <?php echo htmlspecialchars($candidature['created_at']); ?></p>
-
-            <?php if ($candidature['statut'] === 'accepte'): ?>
-                <p>Statut : Acceptée</p>
-            <?php elseif ($candidature['statut'] === 'refuse'): ?>
-                <p>Statut : Refusée</p>
-            <?php else: ?>
-                <p>Statut : En attente</p>
-            <?php endif; ?>
+            <p>Statut : <span class="badge badge-<?php echo $candidature['statut']; ?>"><?php echo $etiquettes[$candidature['statut']]; ?></span></p>
         </div>
-        <hr>
     <?php endforeach; ?>
 
     <a href="dashboard.php">Retour</a>
-</body>
+<script src="../assets/js/app.js"></script></body>
 </html>

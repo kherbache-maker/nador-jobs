@@ -41,10 +41,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Mon CV</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
+<body><?php include '../includes/navbar.php'; ?>
     <h1>Envoyer mon CV</h1>
 
-    <p><?php echo htmlspecialchars($message); ?></p>
+    <?php if ($message !== ''): ?><div class="alert"><?php echo htmlspecialchars($message); ?></div><?php endif; ?>
 
     <form action="upload_cv.php" method="POST" enctype="multipart/form-data">
         <label for="cv">Votre CV (PDF, 2 Mo maximum)</label>
@@ -54,5 +54,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
 
     <a href="dashboard.php">Retour</a>
-</body>
+<script src="../assets/js/app.js"></script></body>
 </html>

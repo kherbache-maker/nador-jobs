@@ -53,10 +53,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Modifier l'offre</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
+<body><?php include '../includes/navbar.php'; ?>
     <h1>Modifier l'offre</h1>
 
-    <p><?php echo htmlspecialchars($message); ?></p>
+    <?php if ($message !== ''): ?><div class="alert"><?php echo htmlspecialchars($message); ?></div><?php endif; ?>
 
     <form action="edit_offer.php" method="POST">
         <input type="hidden" name="offre_id" value="<?php echo $offre['id']; ?>">
@@ -77,5 +77,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
 
     <a href="my_offers.php">Annuler</a>
-</body>
+<script src="../assets/js/app.js"></script></body>
 </html>
