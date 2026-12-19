@@ -1,33 +1,48 @@
 <?php
-session_start();
-require '../config/db.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
+require_once __DIR__ . '/../config/db.php';
 
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'etudiant') {
-   header('Location: ../auth/login.php');
-    exit;
-}
+nj_require_role('etudiant');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: offers.php');
+    header('Location: ' . nj_url('student/offers.php'));
     exit;
 }
 
-$id_offre = (int) $_POST['offre_id'];
+if (!nj_verify_csrf()) {
+    nj_set_flash('error', t('csrf_error'));
+    header('Location: ' . nj_url('student/offers.php'));
+    exit;
+}
 
-$requete = $pdo->prepare('SELECT id FROM profils_etudiants WHERE user_id = ?');
-$requete->execute([$_SESSION['user_id']]);
-$profil = $requete->fetch();
-$id_etudiant = $profil['id'];
+$idOffre = (int) ($_POST['offre_id'] ?? 0);
+
+// Ensure offer exists
+$checkOffer = $pdo->prepare('SELECT id FROM offres WHERE id = ?');
+$checkOffer->execute([$idOffre]);
+if (!$checkOffer->fetch()) {
+    nj_set_flash('error', t('apply_not_found'));
+    header('Location: ' . nj_url('student/offers.php'));
+    exit;
+}
+
+$stmt = $pdo->prepare('SELECT id FROM profils_etudiants WHERE user_id = ?');
+$stmt->execute([$_SESSION['user_id']]);
+$profil = $stmt->fetch();
+$idEtudiant = (int) ($profil['id'] ?? 0);
 
 try {
-    $requete = $pdo->prepare('INSERT INTO candidatures (offre_id, etudiant_id) VALUES (?, ?)');
-    $requete->execute([$id_offre, $id_etudiant]);
-    header('Location: offers.php?statut=ok');
+    $stmt = $pdo->prepare('INSERT INTO candidatures (offre_id, etudiant_id) VALUES (?, ?)');
+    $stmt->execute([$idOffre, $idEtudiant]);
+    nj_set_flash('success', t('apply_success'));
 } catch (PDOException $erreur) {
-    if ($erreur->getCode() == 23000) {
-        header('Location: offers.php?statut=deja');
+    if ((string) $erreur->getCode() === '23000') {
+        nj_set_flash('warning', t('apply_duplicate'));
     } else {
-        throw $erreur;
+        error_log('Apply error: ' . $erreur->getMessage());
+        nj_set_flash('error', t('db_error'));
     }
 }
+
+header('Location: ' . nj_url('student/offers.php'));
 exit;

@@ -1,64 +1,64 @@
 # Nador Jobs
 
-A web platform connecting students with local internship and job offers in Nador, Morocco.
+A full-stack web platform connecting students with local internship and job opportunities in Nador, Morocco — built with **PHP**, **MySQL (PDO)**, **modern CSS**, and **vanilla JavaScript**, featuring **French / Arabic (RTL) / English** support and **Light / Dark mode**.
 
-## Features
+## Key Features
+
+**General & UI/UX**
+- Modern responsive landing page with live platform statistics and latest offers preview
+- Trilingual interface (**FR** default, **AR** with full RTL layout, **EN**) persisted via session and cookie
+- Light & Dark theme toggle persisted in `localStorage`
+- Mobile-friendly frosted-glass navigation bar with animated drawer
+- Custom toast notifications, confirmation modals, and offer details modal
 
 **Students**
-- Register and log in
-- Browse and search offers by title and city
-- Apply to offers and upload a CV (PDF)
-- Track application status (pending, accepted, rejected)
+- Role-based registration and login with password strength indicator
+- Personal dashboard with KPI cards (available offers, applications, accepted, pending)
+- Live instant search, city filter chips, and clear **"Already applied"** status badges
+- Drag & drop **PDF CV upload** (client + server validation, auto-replacement of previous file)
+- Secure CV preview and real-time application status tracking
 
 **Companies**
-- Register and log in
-- Publish, edit and delete offers
-- View applications and download candidates' CVs
-- Accept or reject applications
+- Company registration and login
+- Personal dashboard with recruitment KPIs and recent applications
+- Full CRUD for internship offers with applicant count per offer
+- Received applications management with **status filter tabs** (`All`, `Pending`, `Accepted`, `Rejected`) and live search
+- Secure PDF CV viewer restricted strictly to candidates who applied to the company's offers
 
-## Tech stack
+## Security Highlights
 
-PHP, MySQL (PDO), HTML, XAMPP
+- Passwords hashed with `password_hash()` and verified with `password_verify()`
+- Prepared statements everywhere (`PDO::ATTR_EMULATE_PREPARES => false`)
+- Output escaping via shared `e()` helper (`htmlspecialchars` with `ENT_QUOTES`)
+- **CSRF token protection** on every state-changing `POST` form
+- Session hardening (`HttpOnly`, `SameSite=Lax`, `session_regenerate_id(true)` on login)
+- Role-based access control and strict ownership checks on offers, status updates, and CV viewing
+- `uploads/cv/.htaccess` blocking direct browsing and execution; files served through `view_cv.php` after authorization
+- Real MIME type (`finfo`) and 2 MB size validation for PDF uploads
+- Production-safe database error handling (no raw SQL/credentials exposed)
 
-## Security
+## Tech Stack
 
-- Passwords hashed with `password_hash`
-- Prepared statements against SQL injection
-- Output escaped with `htmlspecialchars` against XSS
-- Role-based access control on every page
-- Ownership checks: a company can only edit its own offers
-- CV upload validated by size and real file type
+- **Backend:** PHP 8+, MySQL / MariaDB (PDO)
+- **Frontend:** HTML5, Custom CSS3 (CSS variables, logical properties for RTL, responsive grids), Vanilla JavaScript (ES6+)
+- **Architecture:** Shared modular includes (`bootstrap.php`, `lang.php`, `head.php`, `navbar.php`, `footer.php`) — zero build step required
 
-## Installation
+## Local Installation (XAMPP)
 
-1. Install XAMPP and start Apache and MySQL
+1. Install XAMPP and start **Apache** and **MySQL**
 2. Clone this repository into `C:\xampp\htdocs\`
+   ```bash
+   git clone https://github.com/kherbache-maker/nador-jobs.git Nador_jobs
+   ```
 3. Import `database/schema.sql` using phpMyAdmin
 4. Open `http://localhost/Nador_jobs/`
 
+## Deployment Notes (InfinityFree / Shared Hosting)
 
-## What I learned
-
-This is my first full PHP/MySQL project. I wrote the code step by step
-with the help of an AI assistant, and I made sure to understand what each
-part does before moving on.
-
-- **Database design:** I designed 5 related tables (users, student and
-  company profiles, offers, applications) and learned how foreign keys
-  connect them. An application links one student to one offer.
-- **Authentication and roles:** I learned how login works with sessions,
-  and how to protect each page so only the right role (student or company)
-  can open it.
-- **Security basics:** I hash passwords instead of storing them, use
-  prepared statements, and escape output. I also check that a company can
-  only edit or delete its own offers.
-- **File upload:** I learned to validate an uploaded CV (size and real file
-  type) and to store it with a random name.
-- **Debugging:** I fixed real problems on my own, like wrong file paths
-  and a missing folder, by reading the error messages.
-- **Git and GitHub:** this is my first repository. I learned to commit,
-  use a .gitignore (so private CVs are not published) and push my code.
+- Upload project files to `htdocs/` via FTP
+- Keep your hosting database credentials in `config/db.php` (do **not** overwrite it with local XAMPP defaults)
+- Keep existing uploaded files inside `uploads/cv/` and ensure `uploads/cv/.htaccess` is uploaded
 
 ## Author
 
-Youssef Kherbache - Digital Development student, CMC Nador
+**Youssef Kherbache** — Digital Development Student, CMC Nador
